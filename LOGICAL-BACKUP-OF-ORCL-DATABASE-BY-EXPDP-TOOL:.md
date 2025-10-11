@@ -550,6 +550,115 @@ Dump file set for SYSTEM.SYS_EXPORT_TABLE_01 is:
   /u02/expdp1_bkp/dept_scott_orcl.dmp
 Job "SYSTEM"."SYS_EXPORT_TABLE_01" successfully completed at Sat Oct 11 18:48:41 2025 elapsed 0 00:00:08
 
+SQL> !expdp system/oracle directory=sha dumpfile=departments_hr_orcl.dmp logfile=departments_hr_orcl.log tables=hr.departments
+
+Export: Release 19.0.0.0.0 - Production on Sat Oct 11 18:55:33 2025
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Connected to: Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Starting "SYSTEM"."SYS_EXPORT_TABLE_01":  system/******** directory=sha dumpfile=departments_hr_orcl.dmp logfile=departments_hr_orcl.log tables=hr.departments
+Processing object type TABLE_EXPORT/TABLE/TABLE_DATA
+Processing object type TABLE_EXPORT/TABLE/INDEX/STATISTICS/INDEX_STATISTICS
+Processing object type TABLE_EXPORT/TABLE/STATISTICS/TABLE_STATISTICS
+Processing object type TABLE_EXPORT/TABLE/STATISTICS/MARKER
+Processing object type TABLE_EXPORT/TABLE/TABLE
+Processing object type TABLE_EXPORT/TABLE/GRANT/OWNER_GRANT/OBJECT_GRANT
+Processing object type TABLE_EXPORT/TABLE/COMMENT
+Processing object type TABLE_EXPORT/TABLE/INDEX/INDEX
+Processing object type TABLE_EXPORT/TABLE/CONSTRAINT/CONSTRAINT
+Processing object type TABLE_EXPORT/TABLE/CONSTRAINT/REF_CONSTRAINT
+. . exported "HR"."DEPARTMENTS"                          7.125 KB      27 rows
+Master table "SYSTEM"."SYS_EXPORT_TABLE_01" successfully loaded/unloaded
+******************************************************************************
+Dump file set for SYSTEM.SYS_EXPORT_TABLE_01 is:
+  /u02/expdp1_bkp/departments_hr_orcl.dmp
+Job "SYSTEM"."SYS_EXPORT_TABLE_01" successfully completed at Sat Oct 11 18:55:42 2025 elapsed 0 00:00:09
+
+
+SQL> !expdp system/oracle directory=sha dumpfile=employees_hr_orcl1.dmp logfile=employees_hr_orcl1.log tables=hr.employees
+
+Export: Release 19.0.0.0.0 - Production on Sat Oct 11 19:00:59 2025
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Connected to: Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Starting "SYSTEM"."SYS_EXPORT_TABLE_01":  system/******** directory=sha dumpfile=employees_hr_orcl1.dmp logfile=employees_hr_orcl1.log tables=hr.employees
+Processing object type TABLE_EXPORT/TABLE/TABLE_DATA
+Processing object type TABLE_EXPORT/TABLE/INDEX/STATISTICS/INDEX_STATISTICS
+Processing object type TABLE_EXPORT/TABLE/STATISTICS/TABLE_STATISTICS
+Processing object type TABLE_EXPORT/TABLE/STATISTICS/MARKER
+Processing object type TABLE_EXPORT/TABLE/TABLE
+Processing object type TABLE_EXPORT/TABLE/GRANT/OWNER_GRANT/OBJECT_GRANT
+Processing object type TABLE_EXPORT/TABLE/COMMENT
+Processing object type TABLE_EXPORT/TABLE/INDEX/INDEX
+Processing object type TABLE_EXPORT/TABLE/CONSTRAINT/CONSTRAINT
+Processing object type TABLE_EXPORT/TABLE/CONSTRAINT/REF_CONSTRAINT
+Processing object type TABLE_EXPORT/TABLE/TRIGGER
+. . exported "HR"."EMPLOYEES"                            17.08 KB     107 rows
+Master table "SYSTEM"."SYS_EXPORT_TABLE_01" successfully loaded/unloaded
+******************************************************************************
+Dump file set for SYSTEM.SYS_EXPORT_TABLE_01 is:
+  /u02/expdp1_bkp/employees_hr_orcl1.dmp
+Job "SYSTEM"."SYS_EXPORT_TABLE_01" successfully completed at Sat Oct 11 19:01:09 2025 elapsed 0 00:00:09
+
+
+SQL> !expdp system/oracle directory=sha dumpfile=LOCATIONS_hr_orcl1.dmp logfile=LOCATIONS_hr_orcl1.log tables=hr.locations
+
+Export: Release 19.0.0.0.0 - Production on Sat Oct 11 19:03:30 2025
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Connected to: Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Starting "SYSTEM"."SYS_EXPORT_TABLE_01":  system/******** directory=sha dumpfile=LOCATIONS_hr_orcl1.dmp logfile=LOCATIONS_hr_orcl1.log tables=hr.locations
+Processing object type TABLE_EXPORT/TABLE/TABLE_DATA
+Processing object type TABLE_EXPORT/TABLE/INDEX/STATISTICS/INDEX_STATISTICS
+Processing object type TABLE_EXPORT/TABLE/STATISTICS/TABLE_STATISTICS
+Processing object type TABLE_EXPORT/TABLE/STATISTICS/MARKER
+Processing object type TABLE_EXPORT/TABLE/TABLE
+Processing object type TABLE_EXPORT/TABLE/COMMENT
+Processing object type TABLE_EXPORT/TABLE/INDEX/INDEX
+Processing object type TABLE_EXPORT/TABLE/CONSTRAINT/CONSTRAINT
+Processing object type TABLE_EXPORT/TABLE/CONSTRAINT/REF_CONSTRAINT
+. . exported "HR"."LOCATIONS"                            8.437 KB      23 rows
+Master table "SYSTEM"."SYS_EXPORT_TABLE_01" successfully loaded/unloaded
+******************************************************************************
+Dump file set for SYSTEM.SYS_EXPORT_TABLE_01 is:
+  /u02/expdp1_bkp/LOCATIONS_hr_orcl1.dmp
+Job "SYSTEM"."SYS_EXPORT_TABLE_01" successfully completed at Sat Oct 11 19:03:39 2025 elapsed 0 00:00:09
+
+
+SQL> !expdp system/oracle directory=sha dumpfile=COUNTRIES_hr_orcl1.dmp logfile=COUNTRIES_hr_orcl1.log tables=hr.COUNTRIES
+
+Export: Release 19.0.0.0.0 - Production on Sat Oct 11 20:15:14 2025
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Connected to: Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Starting "SYSTEM"."SYS_EXPORT_TABLE_01":  system/******** directory=sha dumpfile=COUNTRIES_hr_orcl1.dmp logfile=COUNTRIES_hr_orcl1.log tables=hr.COUNTRIES
+Processing object type TABLE_EXPORT/TABLE/TABLE_DATA
+Processing object type TABLE_EXPORT/TABLE/INDEX/STATISTICS/INDEX_STATISTICS
+Processing object type TABLE_EXPORT/TABLE/STATISTICS/TABLE_STATISTICS
+Processing object type TABLE_EXPORT/TABLE/STATISTICS/MARKER
+Processing object type TABLE_EXPORT/TABLE/TABLE
+Processing object type TABLE_EXPORT/TABLE/COMMENT
+Processing object type TABLE_EXPORT/TABLE/CONSTRAINT/REF_CONSTRAINT
+. . exported "HR"."COUNTRIES"                            6.367 KB      25 rows
+Master table "SYSTEM"."SYS_EXPORT_TABLE_01" successfully loaded/unloaded
+******************************************************************************
+Dump file set for SYSTEM.SYS_EXPORT_TABLE_01 is:
+  /u02/expdp1_bkp/COUNTRIES_hr_orcl1.dmp
+Job "SYSTEM"."SYS_EXPORT_TABLE_01" successfully completed at Sat Oct 11 20:15:30 2025 elapsed 0 00:00:15
+
+
+
+
+
+
 
 
 
