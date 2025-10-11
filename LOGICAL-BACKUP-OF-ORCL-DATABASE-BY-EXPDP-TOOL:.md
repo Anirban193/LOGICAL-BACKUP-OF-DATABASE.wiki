@@ -292,6 +292,282 @@ total 5160
 -rw-r--r--. 1 oracle oinstall   11960 Oct 11 14:42 full_orcl.log
 [oracle@localhost expdp1_bkp]$
 
+LOGICAL BACKUP OF EMP TABLE FROM SCOTT SCHEMA:
+
+SQL> !expdp system/oracle directory=sha dumpfile=emp_scott_orcl.dmp tables=scott.emp
+
+Export: Release 19.0.0.0.0 - Production on Sat Oct 11 18:08:47 2025
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Connected to: Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Starting "SYSTEM"."SYS_EXPORT_TABLE_01":  system/******** directory=sha dumpfile=emp_scott_orcl.dmp tables=scott.emp
+Processing object type TABLE_EXPORT/TABLE/TABLE_DATA
+Processing object type TABLE_EXPORT/TABLE/INDEX/STATISTICS/INDEX_STATISTICS
+Processing object type TABLE_EXPORT/TABLE/STATISTICS/TABLE_STATISTICS
+Processing object type TABLE_EXPORT/TABLE/STATISTICS/MARKER
+Processing object type TABLE_EXPORT/TABLE/TABLE
+Processing object type TABLE_EXPORT/TABLE/CONSTRAINT/CONSTRAINT
+Processing object type TABLE_EXPORT/TABLE/CONSTRAINT/REF_CONSTRAINT
+. . exported "SCOTT"."EMP"                               8.773 KB      14 rows
+Master table "SYSTEM"."SYS_EXPORT_TABLE_01" successfully loaded/unloaded
+******************************************************************************
+Dump file set for SYSTEM.SYS_EXPORT_TABLE_01 is:
+  /u02/expdp1_bkp/emp_scott_orcl.dmp
+Job "SYSTEM"."SYS_EXPORT_TABLE_01" successfully completed at Sat Oct 11 18:08:57 2025 elapsed 0 00:00:09
+
+_**TERMINAL 2**_
+
+oracle@localhost expdp1_bkp]$ ls -ltr
+total 5380
+-rw-r--r--. 1 oracle oinstall   11960 Oct 11 14:42 full_orcl.log
+-rw-r-----. 1 oracle oinstall 5267456 Oct 11 14:42 full_orcl.dmp
+-rw-r-----. 1 oracle oinstall  217088 Oct 11 18:08 emp_scott_orcl.dmp
+-rw-r--r--. 1 oracle oinstall    1240 Oct 11 18:08 export.log
+[oracle@localhost expdp1_bkp]$
+
+
+_**LOGICAL BACKUP OF SCOTT SCHEMA IN ORCL DATABASE**_
+
+SQL> !expdp system/oracle directory=sha dumpfile=scott_orcl.dmp logfile=scott_orcl.log schemas=scott
+
+Export: Release 19.0.0.0.0 - Production on Sat Oct 11 18:13:50 2025
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Connected to: Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Starting "SYSTEM"."SYS_EXPORT_SCHEMA_01":  system/******** directory=sha dumpfile=scott_orcl.dmp logfile=scott_orcl.log schemas=scott
+Processing object type SCHEMA_EXPORT/TABLE/TABLE_DATA
+Processing object type SCHEMA_EXPORT/TABLE/INDEX/STATISTICS/INDEX_STATISTICS
+Processing object type SCHEMA_EXPORT/TABLE/STATISTICS/TABLE_STATISTICS
+Processing object type SCHEMA_EXPORT/STATISTICS/MARKER
+Processing object type SCHEMA_EXPORT/USER
+Processing object type SCHEMA_EXPORT/SYSTEM_GRANT
+Processing object type SCHEMA_EXPORT/ROLE_GRANT
+Processing object type SCHEMA_EXPORT/DEFAULT_ROLE
+Processing object type SCHEMA_EXPORT/PRE_SCHEMA/PROCACT_SCHEMA
+Processing object type SCHEMA_EXPORT/TABLE/TABLE
+Processing object type SCHEMA_EXPORT/TABLE/CONSTRAINT/CONSTRAINT
+Processing object type SCHEMA_EXPORT/TABLE/CONSTRAINT/REF_CONSTRAINT
+. . exported "SCOTT"."EMP"                               8.773 KB      14 rows
+. . exported "SCOTT"."DEPT"                              6.023 KB       4 rows
+. . exported "SCOTT"."SALGRADE"                          5.953 KB       5 rows
+. . exported "SCOTT"."BONUS"                                 0 KB       0 rows
+Master table "SYSTEM"."SYS_EXPORT_SCHEMA_01" successfully loaded/unloaded
+******************************************************************************
+Dump file set for SYSTEM.SYS_EXPORT_SCHEMA_01 is:
+  /u02/expdp1_bkp/scott_orcl.dmp
+Job "SYSTEM"."SYS_EXPORT_SCHEMA_01" successfully completed at Sat Oct 11 18:14:06 2025 elapsed 0 00:00:15
+
+_**LOGICAL BACKUP OF HR SCHEMA IN ORCL DATABASE**_:
+
+SQL> !expdp system/oracle directory=sha dumpfile=hr_orcl.dmp logfile=hr_orcl.log schemas=hr
+
+Export: Release 19.0.0.0.0 - Production on Sat Oct 11 18:16:23 2025
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Connected to: Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Starting "SYSTEM"."SYS_EXPORT_SCHEMA_01":  system/******** directory=sha dumpfile=hr_orcl.dmp logfile=hr_orcl.log schemas=hr
+Processing object type SCHEMA_EXPORT/TABLE/TABLE_DATA
+Processing object type SCHEMA_EXPORT/TABLE/INDEX/STATISTICS/INDEX_STATISTICS
+Processing object type SCHEMA_EXPORT/TABLE/STATISTICS/TABLE_STATISTICS
+Processing object type SCHEMA_EXPORT/STATISTICS/MARKER
+Processing object type SCHEMA_EXPORT/USER
+Processing object type SCHEMA_EXPORT/SYSTEM_GRANT
+Processing object type SCHEMA_EXPORT/ROLE_GRANT
+Processing object type SCHEMA_EXPORT/DEFAULT_ROLE
+Processing object type SCHEMA_EXPORT/TABLESPACE_QUOTA
+Processing object type SCHEMA_EXPORT/PRE_SCHEMA/PROCACT_SCHEMA
+Processing object type SCHEMA_EXPORT/SEQUENCE/SEQUENCE
+Processing object type SCHEMA_EXPORT/TABLE/TABLE
+Processing object type SCHEMA_EXPORT/TABLE/GRANT/OWNER_GRANT/OBJECT_GRANT
+Processing object type SCHEMA_EXPORT/TABLE/COMMENT
+Processing object type SCHEMA_EXPORT/PROCEDURE/PROCEDURE
+Processing object type SCHEMA_EXPORT/PROCEDURE/ALTER_PROCEDURE
+Processing object type SCHEMA_EXPORT/VIEW/VIEW
+Processing object type SCHEMA_EXPORT/TABLE/INDEX/INDEX
+Processing object type SCHEMA_EXPORT/TABLE/CONSTRAINT/CONSTRAINT
+Processing object type SCHEMA_EXPORT/TABLE/CONSTRAINT/REF_CONSTRAINT
+Processing object type SCHEMA_EXPORT/TABLE/TRIGGER
+. . exported "HR"."EMP1"                                 17.08 KB     107 rows
+. . exported "HR"."EMPLOYEES"                            17.08 KB     107 rows
+. . exported "HR"."LOCATIONS"                            8.437 KB      23 rows
+. . exported "HR"."JOB_HISTORY"                          7.195 KB      10 rows
+. . exported "HR"."JOBS"                                 7.109 KB      19 rows
+. . exported "HR"."DEPARTMENTS"                          7.125 KB      27 rows
+. . exported "HR"."EMP"                                  6.968 KB       4 rows
+. . exported "HR"."EMPOL"                                6.476 KB       2 rows
+. . exported "HR"."COUNTRIES"                            6.367 KB      25 rows
+. . exported "HR"."REGIONS"                              5.546 KB       4 rows
+. . exported "HR"."DEPT"                                 5.585 KB       5 rows
+. . exported "HR"."EMP2"                                     0 KB       0 rows
+. . exported "HR"."EMP3"                                     0 KB       0 rows
+. . exported "HR"."EMP4"                                     0 KB       0 rows
+. . exported "HR"."EMP5"                                     0 KB       0 rows
+Master table "SYSTEM"."SYS_EXPORT_SCHEMA_01" successfully loaded/unloaded
+******************************************************************************
+Dump file set for SYSTEM.SYS_EXPORT_SCHEMA_01 is:
+  /u02/expdp1_bkp/hr_orcl.dmp
+Job "SYSTEM"."SYS_EXPORT_SCHEMA_01" successfully completed at Sat Oct 11 18:16:47 2025 elapsed 0 00:00:24
+
+
+_**LOGICAL BACKUP OF TABLESPACES IN ORCL DATABASE**_
+
+TABLESPACE=USERS
+
+SQL> !expdp system/oracle directory=sha dumpfile=users_orcl.dmp logfile=users_orcl.log tablespaces=users
+
+Export: Release 19.0.0.0.0 - Production on Sat Oct 11 18:20:02 2025
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Connected to: Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Starting "SYSTEM"."SYS_EXPORT_TABLESPACE_01":  system/******** directory=sha dumpfile=users_orcl.dmp logfile=users_orcl.log tablespaces=users
+Processing object type TABLE_EXPORT/TABLE/TABLE_DATA
+Processing object type TABLE_EXPORT/TABLE/INDEX/STATISTICS/INDEX_STATISTICS
+Processing object type TABLE_EXPORT/TABLE/STATISTICS/TABLE_STATISTICS
+Processing object type TABLE_EXPORT/TABLE/STATISTICS/MARKER
+Processing object type TABLE_EXPORT/TABLE/TABLE
+Processing object type TABLE_EXPORT/TABLE/CONSTRAINT/CONSTRAINT
+Processing object type TABLE_EXPORT/TABLE/CONSTRAINT/REF_CONSTRAINT
+. . exported "SCOTT"."EMP"                               8.773 KB      14 rows
+. . exported "SCOTT"."DEPT"                              6.023 KB       4 rows
+. . exported "SCOTT"."SALGRADE"                          5.953 KB       5 rows
+. . exported "SCOTT"."BONUS"                                 0 KB       0 rows
+Master table "SYSTEM"."SYS_EXPORT_TABLESPACE_01" successfully loaded/unloaded
+******************************************************************************
+Dump file set for SYSTEM.SYS_EXPORT_TABLESPACE_01 is:
+  /u02/expdp1_bkp/users_orcl.dmp
+Job "SYSTEM"."SYS_EXPORT_TABLESPACE_01" successfully completed at Sat Oct 11 18:20:12 2025 elapsed 0 00:00:09
+
+
+TABLESPACE=SYSTEM
+
+SQL> !expdp system/oracle directory=sha dumpfile=system1_orcl.dmp logfile=system1_orcl.log tablespaces=system
+
+Export: Release 19.0.0.0.0 - Production on Sat Oct 11 18:35:47 2025
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Connected to: Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Starting "SYSTEM"."SYS_EXPORT_TABLESPACE_01":  system/******** directory=sha dumpfile=system1_orcl.dmp logfile=system1_orcl.log tablespaces=system
+Processing object type TABLE_EXPORT/TABLE/TABLE_DATA
+Processing object type TABLE_EXPORT/TABLE/INDEX/STATISTICS/INDEX_STATISTICS
+Processing object type TABLE_EXPORT/TABLE/STATISTICS/TABLE_STATISTICS
+Processing object type TABLE_EXPORT/TABLE/TABLE
+Processing object type TABLE_EXPORT/TABLE/COMMENT
+Processing object type TABLE_EXPORT/TABLE/INDEX/INDEX
+ORA-31655: no data or metadata objects selected for job
+Job "SYSTEM"."SYS_EXPORT_TABLESPACE_01" completed with 1 error(s) at Sat Oct 11 18:35:58 2025 elapsed 0 00:00:11
+
+SQL> !expdp system/oracle directory=sha dumpfile=system1_orcl.dmp logfile=system1_orcl.log tablespaces=system job_name=system1
+
+Export: Release 19.0.0.0.0 - Production on Sat Oct 11 18:37:09 2025
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Connected to: Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Starting "SYSTEM"."SYSTEM1":  system/******** directory=sha dumpfile=system1_orcl.dmp logfile=system1_orcl.log tablespaces=system job_name=system1
+Processing object type TABLE_EXPORT/TABLE/TABLE_DATA
+Processing object type TABLE_EXPORT/TABLE/INDEX/STATISTICS/INDEX_STATISTICS
+Processing object type TABLE_EXPORT/TABLE/STATISTICS/TABLE_STATISTICS
+Processing object type TABLE_EXPORT/TABLE/TABLE
+Processing object type TABLE_EXPORT/TABLE/COMMENT
+Processing object type TABLE_EXPORT/TABLE/INDEX/INDEX
+ORA-31655: no data or metadata objects selected for job
+Job "SYSTEM"."SYSTEM1" completed with 1 error(s) at Sat Oct 11 18:37:21 2025 elapsed 0 00:00:11
+
+TABLESPACE =SYSAUX
+
+SQL> !expdp system/oracle directory=sha dumpfile=sysaux1_orcl.dmp logfile=sysaux1_orcl.log tablespaces=sysaux job_name=sysaux1
+
+Export: Release 19.0.0.0.0 - Production on Sat Oct 11 18:38:54 2025
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Connected to: Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Starting "SYSTEM"."SYSAUX1":  system/******** directory=sha dumpfile=sysaux1_orcl.dmp logfile=sysaux1_orcl.log tablespaces=sysaux job_name=sysaux1
+Processing object type TABLE_EXPORT/TABLE/TABLE_DATA
+Processing object type TABLE_EXPORT/TABLE/INDEX/STATISTICS/INDEX_STATISTICS
+Processing object type TABLE_EXPORT/TABLE/STATISTICS/TABLE_STATISTICS
+Processing object type TABLE_EXPORT/TABLE/STATISTICS/MARKER
+Processing object type TABLE_EXPORT/TABLE/TABLE
+Processing object type TABLE_EXPORT/TABLE/GRANT/OWNER_GRANT/OBJECT_GRANT
+Processing object type TABLE_EXPORT/TABLE/COMMENT
+Processing object type TABLE_EXPORT/TABLE/INDEX/INDEX
+Processing object type TABLE_EXPORT/TABLE/CONSTRAINT/CONSTRAINT
+Processing object type TABLE_EXPORT/TABLE/CONSTRAINT/REF_CONSTRAINT
+Processing object type TABLE_EXPORT/TABLE/TRIGGER
+. . exported "HR"."EMP1"                                 17.08 KB     107 rows
+. . exported "HR"."EMPLOYEES"                            17.08 KB     107 rows
+. . exported "HR"."LOCATIONS"                            8.437 KB      23 rows
+. . exported "HR"."JOB_HISTORY"                          7.195 KB      10 rows
+. . exported "HR"."JOBS"                                 7.109 KB      19 rows
+. . exported "HR"."DEPARTMENTS"                          7.125 KB      27 rows
+. . exported "HR"."EMP"                                  6.968 KB       4 rows
+. . exported "HR"."EMPOL"                                6.476 KB       2 rows
+. . exported "HR"."COUNTRIES"                            6.367 KB      25 rows
+. . exported "HR"."REGIONS"                              5.546 KB       4 rows
+. . exported "HR"."DEPT"                                 5.585 KB       5 rows
+. . exported "HR"."EMP2"                                     0 KB       0 rows
+. . exported "HR"."EMP3"                                     0 KB       0 rows
+. . exported "HR"."EMP4"                                     0 KB       0 rows
+. . exported "HR"."EMP5"                                     0 KB       0 rows
+Master table "SYSTEM"."SYSAUX1" successfully loaded/unloaded
+******************************************************************************
+Dump file set for SYSTEM.SYSAUX1 is:
+  /u02/expdp1_bkp/sysaux1_orcl.dmp
+Job "SYSTEM"."SYSAUX1" successfully completed at Sat Oct 11 18:39:14 2025 elapsed 0 00:00:19
+
+
+SQL>  !expdp system/oracle directory=sha dumpfile=dept_scott_orcl.dmp logfile=dept_scott_orcl.log tables=scott.dept
+
+Export: Release 19.0.0.0.0 - Production on Sat Oct 11 18:48:33 2025
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+Connected to: Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Starting "SYSTEM"."SYS_EXPORT_TABLE_01":  system/******** directory=sha dumpfile=dept_scott_orcl.dmp logfile=dept_scott_orcl.log tables=scott.dept
+Processing object type TABLE_EXPORT/TABLE/TABLE_DATA
+Processing object type TABLE_EXPORT/TABLE/INDEX/STATISTICS/INDEX_STATISTICS
+Processing object type TABLE_EXPORT/TABLE/STATISTICS/TABLE_STATISTICS
+Processing object type TABLE_EXPORT/TABLE/STATISTICS/MARKER
+Processing object type TABLE_EXPORT/TABLE/TABLE
+Processing object type TABLE_EXPORT/TABLE/CONSTRAINT/CONSTRAINT
+. . exported "SCOTT"."DEPT"                              6.023 KB       4 rows
+Master table "SYSTEM"."SYS_EXPORT_TABLE_01" successfully loaded/unloaded
+******************************************************************************
+Dump file set for SYSTEM.SYS_EXPORT_TABLE_01 is:
+  /u02/expdp1_bkp/dept_scott_orcl.dmp
+Job "SYSTEM"."SYS_EXPORT_TABLE_01" successfully completed at Sat Oct 11 18:48:41 2025 elapsed 0 00:00:08
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
